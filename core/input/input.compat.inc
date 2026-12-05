@@ -39,7 +39,7 @@ void Input::_vibrate_handheld_bind_compat_91143(int p_duration_ms) {
 }
 
 void Input::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("vibrate_handheld", "duration_ms"), &Input::_vibrate_handheld_bind_compat_91143, DEFVAL(500));
+	ClassDB::bind_compatibility_method(D_METHOD("vibrate_handheld", "duration_ms"), &Input::_vibrate_handheld_bind_compat_91143, { DEFVAL(500) });
 }
 
 #endif // DISABLE_DEPRECATED

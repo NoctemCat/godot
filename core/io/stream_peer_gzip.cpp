@@ -36,8 +36,8 @@
 #include <zlib.h>
 
 void StreamPeerGZIP::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("start_compression", "use_deflate", "buffer_size"), &StreamPeerGZIP::start_compression, DEFVAL(false), DEFVAL(65535));
-	ClassDB::bind_method(D_METHOD("start_decompression", "use_deflate", "buffer_size"), &StreamPeerGZIP::start_decompression, DEFVAL(false), DEFVAL(65535));
+	ClassDB::bind_method(D_METHOD("start_compression", "use_deflate", "buffer_size"), &StreamPeerGZIP::start_compression, { DEFVAL(false), DEFVAL(65535) });
+	ClassDB::bind_method(D_METHOD("start_decompression", "use_deflate", "buffer_size"), &StreamPeerGZIP::start_decompression, { DEFVAL(false), DEFVAL(65535) });
 	ClassDB::bind_method(D_METHOD("finish"), &StreamPeerGZIP::finish);
 	ClassDB::bind_method(D_METHOD("clear"), &StreamPeerGZIP::clear);
 }

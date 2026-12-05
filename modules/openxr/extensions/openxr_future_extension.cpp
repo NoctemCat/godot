@@ -127,7 +127,7 @@ OpenXRFutureExtension::~OpenXRFutureExtension() {
 
 void OpenXRFutureExtension::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("is_active"), &OpenXRFutureExtension::is_active);
-	ClassDB::bind_method(D_METHOD("register_future", "future", "on_success"), &OpenXRFutureExtension::_register_future, DEFVAL(Callable()));
+	ClassDB::bind_method(D_METHOD("register_future", "future", "on_success"), &OpenXRFutureExtension::_register_future, { DEFVAL(Callable()) });
 	ClassDB::bind_method(D_METHOD("cancel_future", "future"), &OpenXRFutureExtension::_cancel_future);
 }
 

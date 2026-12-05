@@ -39,7 +39,7 @@ void EditorInspectorPlugin::_add_property_editor_bind_compat_92322(const String 
 }
 
 void EditorInspectorPlugin::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("add_property_editor", "property", "editor", "add_to_end"), &EditorInspectorPlugin::_add_property_editor_bind_compat_92322, DEFVAL(false));
+	ClassDB::bind_compatibility_method(D_METHOD("add_property_editor", "property", "editor", "add_to_end"), &EditorInspectorPlugin::_add_property_editor_bind_compat_92322, { DEFVAL(false) });
 }
 
 #endif // DISABLE_DEPRECATED

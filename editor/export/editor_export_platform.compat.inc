@@ -43,7 +43,7 @@ Error EditorExportPlatform::_export_project_bind_compat_118787(const Ref<EditorE
 }
 
 void EditorExportPlatform::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("export_project", "preset", "debug", "path", "flags"), &EditorExportPlatform::_export_project_bind_compat_118787, DEFVAL(0));
+	ClassDB::bind_compatibility_method(D_METHOD("export_project", "preset", "debug", "path", "flags"), &EditorExportPlatform::_export_project_bind_compat_118787, { DEFVAL(0) });
 	ClassDB::bind_compatibility_static_method("EditorExportPlatform", D_METHOD("get_forced_export_files"), &EditorExportPlatform::_get_forced_export_files_bind_compat_71542);
 }
 

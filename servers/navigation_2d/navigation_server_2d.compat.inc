@@ -43,7 +43,7 @@ void NavigationServer2D::_query_path_bind_compat_100129(const Ref<NavigationPath
 }
 
 void NavigationServer2D::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("map_get_path", "map", "origin", "destination", "optimize", "navigation_layers"), &NavigationServer2D::_map_get_path_bind_compat_100129, DEFVAL(1));
+	ClassDB::bind_compatibility_method(D_METHOD("map_get_path", "map", "origin", "destination", "optimize", "navigation_layers"), &NavigationServer2D::_map_get_path_bind_compat_100129, { DEFVAL(1) });
 	ClassDB::bind_compatibility_method(D_METHOD("query_path", "parameters", "result"), &NavigationServer2D::_query_path_bind_compat_100129);
 }
 

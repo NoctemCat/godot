@@ -43,7 +43,7 @@ void AnimationNodeBlendSpace1D::_add_blend_point_bind_compat_110369(const Ref<An
 }
 
 void AnimationNodeBlendSpace1D::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("add_blend_point", "node", "pos", "at_index"), &AnimationNodeBlendSpace1D::_add_blend_point_bind_compat_110369, DEFVAL(-1));
+	ClassDB::bind_compatibility_method(D_METHOD("add_blend_point", "node", "pos", "at_index"), &AnimationNodeBlendSpace1D::_add_blend_point_bind_compat_110369, { DEFVAL(-1) });
 }
 
 #endif // DISABLE_DEPRECATED

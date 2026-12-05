@@ -39,7 +39,7 @@ AudioStreamPlaybackPolyphonic::ID AudioStreamPlaybackPolyphonic::_play_stream_bi
 }
 
 void AudioStreamPlaybackPolyphonic::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("play_stream", "stream", "from_offset", "volume_db", "pitch_scale"), &AudioStreamPlaybackPolyphonic::_play_stream_bind_compat_91382, DEFVAL(0), DEFVAL(0), DEFVAL(1.0));
+	ClassDB::bind_compatibility_method(D_METHOD("play_stream", "stream", "from_offset", "volume_db", "pitch_scale"), &AudioStreamPlaybackPolyphonic::_play_stream_bind_compat_91382, { DEFVAL(0), DEFVAL(0), DEFVAL(1.0) });
 }
 
 #endif // DISABLE_DEPRECATED

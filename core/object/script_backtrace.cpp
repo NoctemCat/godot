@@ -71,7 +71,7 @@ void ScriptBacktrace::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_member_variable_name", "frame_index", "variable_index"), &ScriptBacktrace::get_member_variable_name);
 	ClassDB::bind_method(D_METHOD("get_member_variable_value", "frame_index", "variable_index"), &ScriptBacktrace::get_member_variable_value);
 
-	ClassDB::bind_method(D_METHOD("format", "indent_all", "indent_frames"), &ScriptBacktrace::format, DEFVAL(0), DEFVAL(4));
+	ClassDB::bind_method(D_METHOD("format", "indent_all", "indent_frames"), &ScriptBacktrace::format, { DEFVAL(0), DEFVAL(4) });
 }
 
 ScriptBacktrace::ScriptBacktrace(ScriptLanguage *p_language, bool p_include_variables) {

@@ -194,7 +194,7 @@ public:
 	static HashMap<StringName, ObjectGDExtension> placeholder_extensions;
 #endif
 
-	static MethodBind *bind_methodfi(uint32_t p_flags, MethodBind *p_bind, bool p_compatibility, MDEF_ARG_TYPE p_method_name, const Variant **p_defs, int p_defcount);
+	static MethodBind *bind_methodfi(uint32_t p_flags, MethodBind *p_bind, bool p_compatibility, MDEF_ARG_TYPE p_method_name, Span<Variant> p_defs);
 
 	static APIType current_api;
 	static HashMap<APIType, uint32_t> api_hashes_cache;
@@ -361,62 +361,42 @@ public:
 		using return_type = R;
 	};
 
-	template <typename M, typename... VarArgs>
-	static MethodBind *bind_method(MDEF_ARG_TYPE p_method_name, M p_method, VarArgs... p_args) {
-		Variant args[sizeof...(p_args) + 1] = { p_args..., Variant() }; // +1 makes sure zero sized arrays are also supported.
-		const Variant *argptrs[sizeof...(p_args) + 1];
-		for (uint32_t i = 0; i < sizeof...(p_args); i++) {
-			argptrs[i] = &args[i];
-		}
+	template <typename M>
+	static MethodBind *bind_method(MDEF_ARG_TYPE p_method_name, M p_method, std::initializer_list<Variant> p_args = {}) {
 		MethodBind *bind = create_method_bind(p_method);
 		if constexpr (std::is_same_v<typename member_function_traits<M>::return_type, Object *>) {
 			bind->set_return_type_is_raw_object_ptr(true);
 		}
-		return bind_methodfi(METHOD_FLAGS_DEFAULT, bind, false, p_method_name, sizeof...(p_args) == 0 ? nullptr : (const Variant **)argptrs, sizeof...(p_args));
+		return bind_methodfi(METHOD_FLAGS_DEFAULT, bind, false, p_method_name, Span<Variant>(p_args.begin(), p_args.size()));
 	}
 
-	template <typename M, typename... VarArgs>
-	static MethodBind *bind_static_method(const StringName &p_class, MDEF_ARG_TYPE p_method_name, M p_method, VarArgs... p_args) {
-		Variant args[sizeof...(p_args) + 1] = { p_args..., Variant() }; // +1 makes sure zero sized arrays are also supported.
-		const Variant *argptrs[sizeof...(p_args) + 1];
-		for (uint32_t i = 0; i < sizeof...(p_args); i++) {
-			argptrs[i] = &args[i];
-		}
+	template <typename M>
+	static MethodBind *bind_static_method(const StringName &p_class, MDEF_ARG_TYPE p_method_name, M p_method, std::initializer_list<Variant> p_args = {}) {
 		MethodBind *bind = create_static_method_bind(p_method);
 		bind->set_instance_class(p_class);
 		if constexpr (std::is_same_v<typename member_function_traits<M>::return_type, Object *>) {
 			bind->set_return_type_is_raw_object_ptr(true);
 		}
-		return bind_methodfi(METHOD_FLAGS_DEFAULT, bind, false, p_method_name, sizeof...(p_args) == 0 ? nullptr : (const Variant **)argptrs, sizeof...(p_args));
+		return bind_methodfi(METHOD_FLAGS_DEFAULT, bind, false, p_method_name, Span<Variant>(p_args.begin(), p_args.size()));
 	}
 
-	template <typename M, typename... VarArgs>
-	static MethodBind *bind_compatibility_method(MDEF_ARG_TYPE p_method_name, M p_method, VarArgs... p_args) {
-		Variant args[sizeof...(p_args) + 1] = { p_args..., Variant() }; // +1 makes sure zero sized arrays are also supported.
-		const Variant *argptrs[sizeof...(p_args) + 1];
-		for (uint32_t i = 0; i < sizeof...(p_args); i++) {
-			argptrs[i] = &args[i];
-		}
+	template <typename M>
+	static MethodBind *bind_compatibility_method(MDEF_ARG_TYPE p_method_name, M p_method, std::initializer_list<Variant> p_args = {}) {
 		MethodBind *bind = create_method_bind(p_method);
 		if constexpr (std::is_same_v<typename member_function_traits<M>::return_type, Object *>) {
 			bind->set_return_type_is_raw_object_ptr(true);
 		}
-		return bind_methodfi(METHOD_FLAGS_DEFAULT, bind, true, p_method_name, sizeof...(p_args) == 0 ? nullptr : (const Variant **)argptrs, sizeof...(p_args));
+		return bind_methodfi(METHOD_FLAGS_DEFAULT, bind, true, p_method_name, Span<Variant>(p_args.begin(), p_args.size()));
 	}
 
-	template <typename M, typename... VarArgs>
-	static MethodBind *bind_compatibility_static_method(const StringName &p_class, MDEF_ARG_TYPE p_method_name, M p_method, VarArgs... p_args) {
-		Variant args[sizeof...(p_args) + 1] = { p_args..., Variant() }; // +1 makes sure zero sized arrays are also supported.
-		const Variant *argptrs[sizeof...(p_args) + 1];
-		for (uint32_t i = 0; i < sizeof...(p_args); i++) {
-			argptrs[i] = &args[i];
-		}
+	template <typename M>
+	static MethodBind *bind_compatibility_static_method(const StringName &p_class, MDEF_ARG_TYPE p_method_name, M p_method, std::initializer_list<Variant> p_args = {}) {
 		MethodBind *bind = create_static_method_bind(p_method);
 		bind->set_instance_class(p_class);
 		if constexpr (std::is_same_v<typename member_function_traits<M>::return_type, Object *>) {
 			bind->set_return_type_is_raw_object_ptr(true);
 		}
-		return bind_methodfi(METHOD_FLAGS_DEFAULT, bind, true, p_method_name, sizeof...(p_args) == 0 ? nullptr : (const Variant **)argptrs, sizeof...(p_args));
+		return bind_methodfi(METHOD_FLAGS_DEFAULT, bind, true, p_method_name, Span<Variant>(p_args.begin(), p_args.size()));
 	}
 
 	template <typename M>

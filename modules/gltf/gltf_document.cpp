@@ -6919,13 +6919,13 @@ void GLTFDocument::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_visibility_mode", "visibility_mode"), &GLTFDocument::set_visibility_mode);
 	ClassDB::bind_method(D_METHOD("get_visibility_mode"), &GLTFDocument::get_visibility_mode);
 	ClassDB::bind_method(D_METHOD("append_from_file", "path", "state", "flags", "base_path"),
-			&GLTFDocument::append_from_file, DEFVAL(0), DEFVAL(String()));
+			&GLTFDocument::append_from_file, { DEFVAL(0), DEFVAL(String()) });
 	ClassDB::bind_method(D_METHOD("append_from_buffer", "bytes", "base_path", "state", "flags"),
-			&GLTFDocument::append_from_buffer, DEFVAL(0));
+			&GLTFDocument::append_from_buffer, { DEFVAL(0) });
 	ClassDB::bind_method(D_METHOD("append_from_scene", "node", "state", "flags"),
-			&GLTFDocument::append_from_scene, DEFVAL(0));
+			&GLTFDocument::append_from_scene, { DEFVAL(0) });
 	ClassDB::bind_method(D_METHOD("generate_scene", "state", "bake_fps", "trimming", "remove_immutable_tracks"),
-			&GLTFDocument::generate_scene, DEFVAL(30), DEFVAL(false), DEFVAL(true));
+			&GLTFDocument::generate_scene, { DEFVAL(30), DEFVAL(false), DEFVAL(true) });
 	ClassDB::bind_method(D_METHOD("generate_buffer", "state"),
 			&GLTFDocument::generate_buffer);
 	ClassDB::bind_method(D_METHOD("write_to_filesystem", "state", "path"),
@@ -6943,7 +6943,7 @@ void GLTFDocument::_bind_methods() {
 	ClassDB::bind_static_method("GLTFDocument", D_METHOD("export_object_model_property", "state", "node_path", "godot_node", "gltf_node_index"), &GLTFDocument::export_object_model_property);
 
 	ClassDB::bind_static_method("GLTFDocument", D_METHOD("register_gltf_document_extension", "extension", "first_priority"),
-			&GLTFDocument::register_gltf_document_extension, DEFVAL(false));
+			&GLTFDocument::register_gltf_document_extension, { DEFVAL(false) });
 	ClassDB::bind_static_method("GLTFDocument", D_METHOD("unregister_gltf_document_extension", "extension"),
 			&GLTFDocument::unregister_gltf_document_extension);
 	ClassDB::bind_static_method("GLTFDocument", D_METHOD("get_supported_gltf_extensions"),

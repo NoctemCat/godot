@@ -35,7 +35,7 @@
 #include "core/object/class_db.h"
 
 void OpenXRSpatialEntityExtension::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("create_spatial_context", "capability_configurations", "next", "user_callback"), &OpenXRSpatialEntityExtension::_create_spatial_context_bind_compat_121123, DEFVAL(Variant()), DEFVAL(Callable()));
+	ClassDB::bind_compatibility_method(D_METHOD("create_spatial_context", "capability_configurations", "next", "user_callback"), &OpenXRSpatialEntityExtension::_create_spatial_context_bind_compat_121123, { DEFVAL(Variant()), DEFVAL(Callable()) });
 }
 
 Ref<OpenXRFutureResult> OpenXRSpatialEntityExtension::_create_spatial_context_bind_compat_121123(const TypedArray<OpenXRSpatialCapabilityConfigurationBaseHeader> &p_capability_configurations, Ref<OpenXRStructureBase> p_next, const Callable &p_user_callback) {

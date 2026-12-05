@@ -39,7 +39,7 @@ void FileDialog::_add_filter_bind_compat_111439(const String &p_filter, const St
 }
 
 void FileDialog::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("add_filter", "filter", "description"), &FileDialog::_add_filter_bind_compat_111439, DEFVAL(""));
+	ClassDB::bind_compatibility_method(D_METHOD("add_filter", "filter", "description"), &FileDialog::_add_filter_bind_compat_111439, { DEFVAL("") });
 }
 
 #endif // DISABLE_DEPRECATED

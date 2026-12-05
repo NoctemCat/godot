@@ -39,7 +39,7 @@ void InputMap::_add_action_bind_compat_97281(const StringName &p_action, float p
 }
 
 void InputMap::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("add_action", "action", "deadzone"), &InputMap::_add_action_bind_compat_97281, DEFVAL(0.5f));
+	ClassDB::bind_compatibility_method(D_METHOD("add_action", "action", "deadzone"), &InputMap::_add_action_bind_compat_97281, { DEFVAL(0.5f) });
 }
 
 #endif // DISABLE_DEPRECATED

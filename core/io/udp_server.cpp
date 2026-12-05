@@ -33,7 +33,7 @@
 #include "core/object/class_db.h"
 
 void UDPServer::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("listen", "port", "bind_address"), &UDPServer::listen, DEFVAL("*"));
+	ClassDB::bind_method(D_METHOD("listen", "port", "bind_address"), &UDPServer::listen, { DEFVAL("*") });
 	ClassDB::bind_method(D_METHOD("poll"), &UDPServer::poll);
 	ClassDB::bind_method(D_METHOD("is_connection_available"), &UDPServer::is_connection_available);
 	ClassDB::bind_method(D_METHOD("get_local_port"), &UDPServer::get_local_port);

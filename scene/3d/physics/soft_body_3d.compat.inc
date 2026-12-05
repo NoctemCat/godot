@@ -39,7 +39,7 @@ void SoftBody3D::_pin_point_bind_compat_94684(int p_point_index, bool pin, const
 }
 
 void SoftBody3D::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("set_point_pinned", "point_index", "pinned", "attachment_path"), &SoftBody3D::_pin_point_bind_compat_94684, DEFVAL(NodePath()));
+	ClassDB::bind_compatibility_method(D_METHOD("set_point_pinned", "point_index", "pinned", "attachment_path"), &SoftBody3D::_pin_point_bind_compat_94684, { DEFVAL(NodePath()) });
 }
 
 #endif // DISABLE_DEPRECATED

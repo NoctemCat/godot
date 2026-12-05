@@ -516,8 +516,8 @@ void TranslationDomain::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("has_translation_for_locale", "locale", "exact"), &TranslationDomain::has_translation_for_locale);
 	ClassDB::bind_method(D_METHOD("has_translation", "translation"), &TranslationDomain::has_translation);
 	ClassDB::bind_method(D_METHOD("find_translations", "locale", "exact"), &TranslationDomain::find_translations_bind);
-	ClassDB::bind_method(D_METHOD("translate", "message", "context"), &TranslationDomain::translate, DEFVAL(StringName()));
-	ClassDB::bind_method(D_METHOD("translate_plural", "message", "message_plural", "n", "context"), &TranslationDomain::translate_plural, DEFVAL(StringName()));
+	ClassDB::bind_method(D_METHOD("translate", "message", "context"), &TranslationDomain::translate, { DEFVAL(StringName()) });
+	ClassDB::bind_method(D_METHOD("translate_plural", "message", "message_plural", "n", "context"), &TranslationDomain::translate_plural, { DEFVAL(StringName()) });
 	ClassDB::bind_method(D_METHOD("get_locale_override"), &TranslationDomain::get_locale_override);
 	ClassDB::bind_method(D_METHOD("set_locale_override", "locale"), &TranslationDomain::set_locale_override);
 	ClassDB::bind_method(D_METHOD("is_enabled"), &TranslationDomain::is_enabled);

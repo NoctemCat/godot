@@ -666,9 +666,9 @@ void MeshLibraryEditor::_notification(int p_what) {
 }
 
 void MeshLibraryEditor::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("_update_mesh_items", "reselect"), &MeshLibraryEditor::_update_mesh_items, DEFVAL(true));
-	ClassDB::bind_method(D_METHOD("_select_item_and_button", "id", "library"), &MeshLibraryEditor::_select_item_and_button, DEFVAL(Ref<MeshLibrary>()));
-	ClassDB::bind_method(D_METHOD("_select_prev_item_and_button", "id", "library"), &MeshLibraryEditor::_select_prev_item_and_button, DEFVAL(Ref<MeshLibrary>()));
+	ClassDB::bind_method(D_METHOD("_update_mesh_items", "reselect"), &MeshLibraryEditor::_update_mesh_items, { DEFVAL(true) });
+	ClassDB::bind_method(D_METHOD("_select_item_and_button", "id", "library"), &MeshLibraryEditor::_select_item_and_button, { DEFVAL(Ref<MeshLibrary>()) });
+	ClassDB::bind_method(D_METHOD("_select_prev_item_and_button", "id", "library"), &MeshLibraryEditor::_select_prev_item_and_button, { DEFVAL(Ref<MeshLibrary>()) });
 }
 
 MeshLibraryEditor::MeshLibraryEditor() {

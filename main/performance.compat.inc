@@ -39,7 +39,7 @@ void Performance::_add_custom_monitor_bind_compat_110433(const StringName &p_id,
 }
 
 void Performance::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("add_custom_monitor", "id", "callable", "arguments"), &Performance::_add_custom_monitor_bind_compat_110433, DEFVAL(Array()));
+	ClassDB::bind_compatibility_method(D_METHOD("add_custom_monitor", "id", "callable", "arguments"), &Performance::_add_custom_monitor_bind_compat_110433, { DEFVAL(Array()) });
 }
 
 #endif // DISABLE_DEPRECATED

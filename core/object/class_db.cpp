@@ -1602,7 +1602,7 @@ MethodBind *ClassDB::_bind_vararg_method(MethodBind *p_bind, const StringName &p
 	}
 }
 
-MethodBind *ClassDB::bind_methodfi(uint32_t p_flags, MethodBind *p_bind, bool p_compatibility, MDEF_ARG_TYPE p_method_name, const Variant **p_defs, int p_defcount) {
+MethodBind *ClassDB::bind_methodfi(uint32_t p_flags, MethodBind *p_bind, bool p_compatibility, MDEF_ARG_TYPE p_method_name, Span<Variant> p_defs) {
 #ifdef DEBUG_ENABLED
 	const StringName &mdname = p_method_name.name;
 #else
@@ -1633,7 +1633,7 @@ MethodBind *ClassDB::bind_methodfi(uint32_t p_flags, MethodBind *p_bind, bool p_
 		ERR_FAIL_V_MSG(nullptr, vformat("Method definition provides more arguments than the method actually has '%s::%s'.", instance_type, mdname));
 	}
 
-	if (p_defcount > p_bind->get_argument_count()) {
+	if ((int)p_defs.size() > p_bind->get_argument_count()) {
 		memdelete(p_bind);
 		ERR_FAIL_V_MSG(nullptr, vformat("Method definition for '%s::%s' provides more default arguments than the method has arguments.", instance_type, mdname));
 	}
@@ -1651,13 +1651,7 @@ MethodBind *ClassDB::bind_methodfi(uint32_t p_flags, MethodBind *p_bind, bool p_
 		}
 	}
 
-	Vector<Variant> defvals;
-
-	defvals.resize(p_defcount);
-	for (int i = 0; i < p_defcount; i++) {
-		defvals.write[i] = *p_defs[i];
-	}
-
+	Vector<Variant> defvals(p_defs);
 	p_bind->set_default_arguments(defvals);
 	p_bind->set_hint_flags(p_flags);
 	return p_bind;

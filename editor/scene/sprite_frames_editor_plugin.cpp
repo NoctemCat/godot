@@ -2162,8 +2162,8 @@ void SpriteFramesEditor::_autoplay_pressed() {
 }
 
 void SpriteFramesEditor::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("_update_library", "skipsel"), &SpriteFramesEditor::_update_library, DEFVAL(false));
-	ClassDB::bind_method(D_METHOD("_select_animation", "name", "update_node"), &SpriteFramesEditor::_select_animation, DEFVAL(true));
+	ClassDB::bind_method(D_METHOD("_update_library", "skipsel"), &SpriteFramesEditor::_update_library, { DEFVAL(false) });
+	ClassDB::bind_method(D_METHOD("_select_animation", "name", "update_node"), &SpriteFramesEditor::_select_animation, { DEFVAL(true) });
 }
 
 void SpriteFramesEditor::_node_removed(Node *p_node) {

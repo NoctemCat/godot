@@ -474,12 +474,12 @@ void OpenXRSpatialMarkerTrackingCapability::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("is_aruco_supported"), &OpenXRSpatialMarkerTrackingCapability::is_aruco_supported);
 	ClassDB::bind_method(D_METHOD("is_april_tag_supported"), &OpenXRSpatialMarkerTrackingCapability::is_april_tag_supported);
 
-	ClassDB::bind_method(D_METHOD("start_entity_discovery", "spatial_context", "component_data", "next_snapshot_create", "next_snapshot_query", "user_callback"), &OpenXRSpatialMarkerTrackingCapability::start_entity_discovery, DEFVAL(Variant()), DEFVAL(Variant()), DEFVAL(Callable()));
-	ClassDB::bind_method(D_METHOD("do_entity_update", "spatial_context", "component_data", "next_snapshot_create", "next_snapshot_query"), &OpenXRSpatialMarkerTrackingCapability::do_entity_update, DEFVAL(Variant()), DEFVAL(Variant()));
+	ClassDB::bind_method(D_METHOD("start_entity_discovery", "spatial_context", "component_data", "next_snapshot_create", "next_snapshot_query", "user_callback"), &OpenXRSpatialMarkerTrackingCapability::start_entity_discovery, { DEFVAL(Variant()), DEFVAL(Variant()), DEFVAL(Callable()) });
+	ClassDB::bind_method(D_METHOD("do_entity_update", "spatial_context", "component_data", "next_snapshot_create", "next_snapshot_query"), &OpenXRSpatialMarkerTrackingCapability::do_entity_update, { DEFVAL(Variant()), DEFVAL(Variant()) });
 
 	ClassDB::bind_method(D_METHOD("get_built_in_tracking_state"), &OpenXRSpatialMarkerTrackingCapability::get_built_in_tracking_state);
 	ClassDB::bind_method(D_METHOD("start_built_in_tracking", "marker_types"), &OpenXRSpatialMarkerTrackingCapability::start_built_in_tracking);
-	ClassDB::bind_method(D_METHOD("stop_built_in_tracking", "clear_trackers"), &OpenXRSpatialMarkerTrackingCapability::stop_built_in_tracking, DEFVAL(true));
+	ClassDB::bind_method(D_METHOD("stop_built_in_tracking", "clear_trackers"), &OpenXRSpatialMarkerTrackingCapability::stop_built_in_tracking, { DEFVAL(true) });
 
 	BIND_BITFIELD_FLAG(MARKER_QR_CODE);
 	BIND_BITFIELD_FLAG(MARKER_MICRO_QR_CODE);

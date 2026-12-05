@@ -44,7 +44,7 @@ void TreeItem::_add_button_bind_compat_76829(int p_column, const Ref<Texture2D> 
 
 void TreeItem::_bind_compatibility_methods() {
 	ClassDB::bind_compatibility_method(D_METHOD("select", "column"), &TreeItem::_select_bind_compat_119367);
-	ClassDB::bind_compatibility_method(D_METHOD("add_button", "column", "button", "id", "disabled", "tooltip_text"), &TreeItem::_add_button_bind_compat_76829, DEFVAL(-1), DEFVAL(false), DEFVAL(""));
+	ClassDB::bind_compatibility_method(D_METHOD("add_button", "column", "button", "id", "disabled", "tooltip_text"), &TreeItem::_add_button_bind_compat_76829, { DEFVAL(-1), DEFVAL(false), DEFVAL("") });
 }
 
 #endif // DISABLE_DEPRECATED
